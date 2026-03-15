@@ -205,21 +205,36 @@ html,body{width:100%;height:100%;background:var(--bg);color:var(--text);
 /* ── memory stars ── */
 @keyframes starTwinkleIn{
   0%{opacity:0;transform:scale(0) rotate(-20deg);}
-  60%{opacity:1;transform:scale(1.28) rotate(6deg);filter:drop-shadow(0 0 22px rgba(245,200,66,1));}
+  60%{opacity:1;transform:scale(1.28) rotate(6deg);}
   80%{transform:scale(0.92) rotate(-3deg);}
   100%{opacity:1;transform:scale(1) rotate(0deg);}}
+@keyframes svgStarSpin{
+  from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes svgStarPulse{
+  0%,100%{opacity:0.35;r:9;}
+  50%{opacity:0.65;r:11;}}
+@keyframes svgCorona{
+  0%,100%{opacity:0.18;transform:scale(1);}
+  50%{opacity:0.42;transform:scale(1.22);}}
+@keyframes svgStarGlow{
+  0%,100%{filter:drop-shadow(0 0 4px rgba(245,200,66,0.7)) drop-shadow(0 0 8px rgba(245,200,66,0.4));}
+  50%{filter:drop-shadow(0 0 10px rgba(245,200,66,1)) drop-shadow(0 0 22px rgba(245,200,66,0.65)) drop-shadow(0 0 40px rgba(192,156,240,0.3));}}
+@keyframes svgSpecialGlow{
+  0%,100%{filter:drop-shadow(0 0 5px rgba(192,156,240,0.8)) drop-shadow(0 0 12px rgba(192,156,240,0.4));}
+  50%{filter:drop-shadow(0 0 14px rgba(192,156,240,1)) drop-shadow(0 0 28px rgba(192,156,240,0.6)) drop-shadow(0 0 50px rgba(245,200,66,0.25));}}
 .mem-star{position:fixed;z-index:88;width:44px;height:44px;display:flex;
-  align-items:center;justify-content:center;font-size:1.55rem;opacity:0;
+  align-items:center;justify-content:center;opacity:0;
   cursor:pointer;
-  transition:opacity 0.3s ease,transform 0.32s cubic-bezier(0.34,1.56,0.64,1),filter 0.32s ease;
-  pointer-events:none;filter:drop-shadow(0 0 7px rgba(245,200,66,0.45));}
-.mem-star:hover{transform:scale(1.38);
-  filter:drop-shadow(0 0 24px rgba(245,200,66,1)) drop-shadow(0 0 48px rgba(245,200,66,0.5));}
+  transition:opacity 0.3s ease,transform 0.32s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events:none;}
+.mem-star svg{display:block;transition:transform 0.32s cubic-bezier(0.34,1.56,0.64,1);}
+.mem-star:hover svg{transform:scale(1.42);}
 .mem-star.show{opacity:1;pointer-events:all;animation:starTwinkleIn 0.72s cubic-bezier(0.34,1.3,0.64,1) both;}
-.mem-star.locked{pointer-events:none!important;opacity:0.35!important;
-  filter:drop-shadow(0 0 8px rgba(192,156,240,0.4));}
-.mem-star.special-star{filter:drop-shadow(0 0 10px rgba(192,156,240,0.65));}
-.mem-star.special-star:hover{filter:drop-shadow(0 0 28px rgba(192,156,240,1)) drop-shadow(0 0 52px rgba(192,156,240,0.5));}
+.mem-star.locked{pointer-events:none!important;opacity:0.38!important;}
+.mem-star .star-svg{animation:svgStarGlow 2.8s ease-in-out infinite;}
+.mem-star.special-star .star-svg{animation:svgSpecialGlow 2.6s ease-in-out infinite;}
+.star-inner-spin{transform-origin:22px 22px;animation:svgStarSpin 14s linear infinite;}
+.star-corona{transform-origin:22px 22px;animation:svgCorona 3s ease-in-out infinite;}
 
 /* ── TYFE — bright glowing font ── */
 @keyframes tyfePulse{
@@ -319,13 +334,225 @@ html,body{width:100%;height:100%;background:var(--bg);color:var(--text);
 #vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(2,0,10,0.55) 75%,rgba(2,0,10,0.88) 100%);}
 
+/* ══════════════════════════════════════
+   UNIVERSAL FLOAT + HOVER GLOW SYSTEM
+══════════════════════════════════════ */
+@keyframes floatA{0%,100%{transform:translateY(0px);}50%{transform:translateY(-5px);}}
+@keyframes floatB{0%,100%{transform:translateY(0px);}50%{transform:translateY(-7px);}}
+@keyframes floatC{0%,100%{transform:translateY(-2px);}50%{transform:translateY(-9px);}}
+@keyframes floatStar{
+  0%,100%{transform:translateY(0px) scale(1) rotate(0deg);}
+  30%{transform:translateY(-6px) scale(1.04) rotate(4deg);}
+  70%{transform:translateY(-4px) scale(0.97) rotate(-3deg);}}
+
+/* Typewriter lines — subtle float once visible */
+.tw-line.on{animation:floatA 4.8s ease-in-out infinite;}
+.tw-line.on:nth-child(2){animation-duration:5.3s;animation-delay:0.4s;}
+.tw-line.on:nth-child(3){animation-duration:4.4s;animation-delay:0.8s;}
+.tw-line.on:nth-child(4){animation-duration:5.6s;animation-delay:0.2s;}
+.tw-line.on:nth-child(5){animation-duration:4.9s;animation-delay:0.6s;}
+.tw-line.on:nth-child(6){animation-duration:5.1s;animation-delay:1s;}
+
+/* Counter */
+.counter-block.show{animation:floatB 5.2s ease-in-out infinite 0.5s;}
+.counter-value{animation:floatA 4.6s ease-in-out infinite;}
+
+/* Buttons float + hover glow */
+.btn-soft.show{opacity:1;transform:translateY(0) scale(1);
+  animation:floatA 4.4s ease-in-out infinite 0.6s;}
+.btn-soft.show:hover{
+  transform:translateY(-3px) scale(1.03)!important;
+  animation:none;
+  box-shadow:0 0 28px rgba(245,200,66,0.22),0 0 55px rgba(245,200,66,0.1),
+             0 0 90px rgba(192,156,240,0.08);}
+
+/* Wish title */
+.wish-title.on{animation:floatB 5s ease-in-out infinite;}
+.wish-title.on:hover{text-shadow:0 0 55px rgba(245,200,66,0.55),0 0 100px rgba(245,200,66,0.25);}
+
+/* Wish orb hover glow */
+.wish-orb:hover{transform:scale(1.14);
+  box-shadow:0 0 50px rgba(245,200,66,0.5),0 0 100px rgba(245,200,66,0.22),
+             0 0 150px rgba(192,156,240,0.15);}
+
+/* Whisper line */
+#whisperLine.on{animation:floatA 4.2s ease-in-out infinite;}
+
+/* Letter paragraphs float + hover */
+.letter-para.on{animation:floatA 5.5s ease-in-out infinite;}
+.letter-para.on:nth-child(2){animation-duration:6s;animation-delay:0.3s;}
+.letter-para.on:nth-child(3){animation-duration:5.2s;animation-delay:0.6s;}
+.letter-para.on:nth-child(4){animation-duration:6.4s;animation-delay:0.9s;}
+.letter-para.on:hover{
+  color:rgba(255,255,255,0.96);
+  text-shadow:0 0 40px rgba(192,156,240,0.18),0 0 80px rgba(245,200,66,0.08);}
+
+/* Letter sign */
+.letter-sign.on{animation:floatC 4s ease-in-out infinite 1s;}
+
+/* Photo frames float */
+.photo-frame{animation:floatB 5.8s ease-in-out infinite;}
+.photo-frame:hover{
+  box-shadow:0 0 32px rgba(245,200,66,0.55),0 0 65px rgba(245,200,66,0.25),
+             0 0 110px rgba(192,156,240,0.15)!important;
+  transform:scale(1.05);}
+
+/* Slice pieces float + hover */
+.slice-piece.show:not([data-opened]){animation:floatA 4.5s ease-in-out infinite;}
+.slice-piece:hover .slice-inner{
+  box-shadow:0 8px 32px rgba(40,10,80,0.6),0 0 30px rgba(245,200,66,0.22),
+             inset 0 1px 0 rgba(255,255,255,0.7);}
+
+/* Hint text */
+#p2hint{animation:floatA 5s ease-in-out infinite;}
+.p2-note.show{animation:floatA 4.8s ease-in-out infinite 0.4s;}
+
+/* TYFE text — float too (heartbeat pulse already on it, stack carefully) */
+#tyfeMain.on{animation:tyfePulse 2.8s ease-in-out infinite, floatB 5.5s ease-in-out infinite 0.5s;}
+
+/* Memory stars — float constantly */
+.mem-star.show{animation:starTwinkleIn 0.72s cubic-bezier(0.34,1.3,0.64,1) both,
+               floatStar 4s ease-in-out infinite 0.8s;}
+.mem-star.show:hover{animation:none;transform:scale(1.45) translateY(-4px);}
+
+/* p2hint, counter labels hover glow */
+.counter-label:hover{color:rgba(255,255,255,0.7);}
+.counter-time{animation:floatA 4.6s ease-in-out infinite 0.3s;}
+.counter-time:hover{text-shadow:0 0 30px rgba(245,200,66,0.55);}
+
+/* WishMade banner hover */
+#wishMadeBanner.on:hover{
+  text-shadow:0 0 80px rgba(245,200,66,0.9),0 0 150px rgba(245,200,66,0.4);}
+
+/* Restart button float */
+#restartBtn.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:all;
+  animation:floatA 4.5s ease-in-out infinite 0.5s;}
+#restartBtn.on:hover{transform:translate(-50%,-50%) scale(1.05) translateY(-3px)!important;
+  animation:none;
+  border-color:rgba(245,200,66,0.55);color:rgba(255,255,255,0.9);
+  box-shadow:0 0 28px rgba(245,200,66,0.2);}
+
+/* Birthday wish text hover */
+#birthdayWishText.on:hover{
+  text-shadow:0 0 30px rgba(245,200,66,1),0 0 65px rgba(245,200,66,0.75),
+              0 0 120px rgba(245,200,66,0.4),0 0 200px rgba(192,156,240,0.3);}
+
 /* ── wish orb enhanced ── */
 @keyframes wishPulse{
   0%,100%{box-shadow:0 0 18px rgba(245,200,66,0.2),0 0 0 0 rgba(245,200,66,0.12);}
   50%{box-shadow:0 0 44px rgba(245,200,66,0.42),0 0 70px rgba(192,156,240,0.2),0 0 0 8px rgba(245,200,66,0.04);}}
 
-#restartBtn:hover{border-color:rgba(245,200,66,0.45);color:rgba(255,255,255,0.85);
-  box-shadow:0 0 24px rgba(245,200,66,0.14);}
+/* ══════════════════════════════════════════════════
+   FINAL TOUCH ANIMATIONS
+══════════════════════════════════════════════════ */
+
+/* 1. Cursor ripple on click */
+.click-ripple{position:fixed;z-index:999;pointer-events:none;border-radius:50%;
+  border:1.5px solid rgba(245,200,66,0.55);
+  transform:scale(0);opacity:1;
+  animation:clickRipple 0.7s cubic-bezier(0.22,0.9,0.36,1) forwards;}
+@keyframes clickRipple{
+  0%{transform:scale(0);opacity:0.8;}
+  100%{transform:scale(1);opacity:0;}}
+
+/* 2. Ambient floating motes canvas */
+#motesCanvas{position:fixed;inset:0;z-index:2;pointer-events:none;
+  width:100%;height:100%;opacity:0.55;}
+
+/* 3. Slice piece — bounce-in entrance */
+@keyframes sliceBounceIn{
+  0%{opacity:0;transform:translateY(-28px) scale(0.7);}
+  65%{transform:translateY(4px) scale(1.06);}
+  82%{transform:translateY(-3px) scale(0.97);}
+  100%{opacity:1;transform:translateY(0) scale(1);}}
+.slice-piece.show{opacity:1;pointer-events:all;
+  animation:sliceBounceIn 0.65s cubic-bezier(0.34,1.3,0.64,1) both;}
+
+/* 4. Photo frame entrance */
+@keyframes photoPopIn{
+  0%{opacity:0;transform:scale(0.6);}
+  70%{transform:scale(1.08);}
+  100%{opacity:1;transform:scale(1);}}
+.photo-frame{position:fixed;z-index:60;border-radius:50%;overflow:hidden;
+  border:2px solid rgba(245,200,66,0.35);
+  box-shadow:0 0 18px rgba(245,200,66,0.18);opacity:0;
+  transition:opacity 0.6s ease, box-shadow 0.5s ease;}
+.photo-frame.show-anim{animation:photoPopIn 0.72s cubic-bezier(0.34,1.3,0.64,1) both;}
+.photo-frame.glow{box-shadow:0 0 28px rgba(245,200,66,0.7),0 0 60px rgba(245,200,66,0.35);}
+
+/* 5. Letter sign spinning ✦ */
+@keyframes signFloat{
+  0%,100%{transform:translateY(0) scale(1) rotate(0deg);}
+  30%{transform:translateY(-5px) scale(1.05) rotate(8deg);}
+  65%{transform:translateY(-3px) scale(1.02) rotate(-4deg);}}
+.letter-sign.on{opacity:1;transform:translateY(0) scale(1);
+  animation:signFloat 5s cubic-bezier(0.45,0.05,0.55,0.95) infinite 1.2s;}
+
+/* 6. WishMadeBanner secondary pulse after appear */
+@keyframes bannerPulse{
+  0%,100%{transform:translateX(-50%) scale(1);}
+  50%{transform:translateX(-50%) scale(1.04);}}
+#wishMadeBanner.on{opacity:1;transform:translateX(-50%) scale(1);
+  animation:bannerPulse 2s ease-in-out infinite 0.7s;}
+
+/* 7. Wish orb ring slow continuous spin */
+.orb-ring{position:absolute;width:112px;height:112px;border-radius:50%;
+  border:1px solid rgba(245,200,66,0.12);
+  animation:orbRingPulse 2.4s ease-in-out infinite, orbSpin 12s linear infinite;}
+@keyframes orbSpin{from{transform:rotate(0deg) scale(1);}to{transform:rotate(360deg) scale(1);}}
+
+/* 8. Knife wiggle when grabbed */
+@keyframes knifeWiggle{
+  0%,100%{transform:rotate(0deg);}
+  20%{transform:rotate(-4deg);}
+  40%{transform:rotate(3deg);}
+  60%{transform:rotate(-2deg);}
+  80%{transform:rotate(1deg);}}
+#knifeWrap.lit{filter:drop-shadow(0 6px 22px rgba(245,200,66,0.5));
+  animation:knifeWiggle 0.38s ease-in-out;}
+
+/* 9. Screen-edge shimmer wave on phase change */
+@keyframes phaseRipple{
+  0%{opacity:0.18;transform:scale(0.88);}
+  60%{opacity:0.06;}
+  100%{opacity:0;transform:scale(1.05);}}
+.phase-ripple{position:fixed;inset:0;z-index:19;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 60%,rgba(192,156,240,0.14) 0%,transparent 70%);
+  animation:phaseRipple 1.1s cubic-bezier(0.22,0.9,0.36,1) forwards;}
+
+/* 10. Cat ground shadow pulse */
+@keyframes shadowPulse{
+  0%,100%{rx:21;opacity:0.22;}
+  50%{rx:24;opacity:0.14;}}
+#cat-shadow{animation:shadowPulse 3.6s ease-in-out infinite;}
+
+/* 11. Counter time tick flash */
+@keyframes timeTick{
+  0%{opacity:0.55;transform:scale(1);}
+  10%{opacity:0.88;transform:scale(1.04);}
+  100%{opacity:0.55;transform:scale(1);}}
+.counter-time.tick{animation:timeTick 0.22s ease-out;}
+
+/* 12. Falling star glint */
+@keyframes starGlint{
+  0%,100%{filter:drop-shadow(0 0 10px rgba(245,200,66,0.7)) brightness(1);}
+  50%{filter:drop-shadow(0 0 20px rgba(245,200,66,1)) brightness(1.25);}}
+
+/* 13. Star game ring full — spinning arc */
+@keyframes ringFullSpin{from{stroke-dashoffset:0;}to{stroke-dashoffset:-477.52;}}
+
+/* 14. Page load fade-in */
+@keyframes bodyReveal{
+  from{opacity:0;}to{opacity:1;}}
+body{animation:bodyReveal 1.4s ease-out forwards;}
+
+/* 15. Scroll cue on letter */
+#scrollCue{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);
+  font-size:1.1rem;opacity:0;pointer-events:none;
+  animation:scrollCuePulse 2s ease-in-out infinite;color:rgba(255,255,255,0.22);}
+@keyframes scrollCuePulse{
+  0%,100%{opacity:0;transform:translateX(-50%) translateY(0);}
+  50%{opacity:0.45;transform:translateX(-50%) translateY(4px);}}
 </style>
 </head>
 <body>
@@ -333,6 +560,7 @@ html,body{width:100%;height:100%;background:var(--bg);color:var(--text);
 <canvas id="bgCanvas"></canvas>
 <canvas id="cakeCanvas"></canvas>
 <canvas id="sparkCanvas"></canvas>
+<canvas id="motesCanvas"></canvas>
 <div id="vignette"></div>
 
 <!-- PHASE 1 -->
@@ -442,6 +670,7 @@ html,body{width:100%;height:100%;background:var(--bg);color:var(--text);
     <p class="letter-para" id="lp4"></p>
     <span class="letter-sign" id="lsign">✦</span>
   </div>
+  <div id="scrollCue">↓</div>
   <button class="btn-soft" id="btn10" onclick="toPhase11()">anii... 👀</button>
 </div>
 
@@ -576,7 +805,7 @@ html,body{width:100%;height:100%;background:var(--bg);color:var(--text);
     </defs>
 
     <!-- Ground shadow -->
-    <ellipse cx="46" cy="113" rx="21" ry="3.5" fill="rgba(0,0,0,0.22)"/>
+    <ellipse id="cat-shadow" cx="46" cy="113" rx="21" ry="3.5" fill="rgba(0,0,0,0.22)"/>
 
     <!-- Tail with inner highlight -->
     <path id="cat-tail" d="M60,92 Q86,72 80,52" stroke="url(#tailG)" stroke-width="8.5" fill="none" stroke-linecap="round"/>
@@ -777,11 +1006,14 @@ function playAudio(src,vol=1){
 const bgCv=$('bgCanvas'),    bgCtx=bgCv.getContext('2d');
 const cakeCv=$('cakeCanvas'),cakeCtx=cakeCv.getContext('2d');
 const sparkCv=$('sparkCanvas'),sparkCtx=sparkCv.getContext('2d');
+const motesCv=$('motesCanvas'),motesCtx=motesCv.getContext('2d');
 
 function resize(){
   bgCv.width=W();   bgCv.height=H();
   cakeCv.width=W(); cakeCv.height=H();
   sparkCv.width=W();sparkCv.height=H();
+  motesCv.width=W();motesCv.height=H();
+  motesCv.width=W();motesCv.height=H();
 }
 resize();
 window.addEventListener('resize',resize);
@@ -847,6 +1079,39 @@ setInterval(()=>{
     bgCtx.strokeStyle=g;bgCtx.lineWidth=s.w||1.6;bgCtx.globalAlpha=s.life;bgCtx.stroke();
   }
   bgCtx.globalAlpha=1;requestAnimationFrame(bgLoop);
+})();
+
+/* ════════════════════════════════════════════════════════════════
+   AMBIENT MOTES  (gentle always-present floating specks)
+════════════════════════════════════════════════════════════════ */
+const MOTE_COLS=['rgba(245,200,66,','rgba(192,156,240,','rgba(116,240,216,','rgba(255,255,255,'];
+const MOTES=Array.from({length:38},()=>({
+  x:Math.random()*W(), y:Math.random()*H(),
+  r:Math.random()*1.8+0.3,
+  vx:(Math.random()-.5)*0.18, vy:-(Math.random()*0.22+0.06),
+  a:Math.random()*0.45+0.08,
+  da:(Math.random()*0.003+0.001)*(Math.random()>.5?1:-1),
+  col:MOTE_COLS[Math.floor(Math.random()*MOTE_COLS.length)]
+}));
+(function motesLoop(){
+  motesCtx.clearRect(0,0,motesCv.width,motesCv.height);
+  MOTES.forEach(m=>{
+    m.x+=m.vx; m.y+=m.vy;
+    m.a+=m.da;
+    if(m.a>0.55){m.a=0.55;m.da*=-1;}
+    if(m.a<0.04){m.a=0.04;m.da*=-1;}
+    if(m.y<-10){m.y=H()+10;m.x=Math.random()*W();}
+    if(m.x<-10)m.x=W()+10;
+    if(m.x>W()+10)m.x=-10;
+    const rg=motesCtx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.r*2.8);
+    rg.addColorStop(0,m.col+m.a+')');
+    rg.addColorStop(1,m.col+'0)');
+    motesCtx.beginPath();motesCtx.arc(m.x,m.y,m.r*2.8,0,Math.PI*2);
+    motesCtx.fillStyle=rg;motesCtx.fill();
+    motesCtx.beginPath();motesCtx.arc(m.x,m.y,m.r,0,Math.PI*2);
+    motesCtx.fillStyle=m.col+(m.a*1.6)+')';motesCtx.fill();
+  });
+  requestAnimationFrame(motesLoop);
 })();
 
 /* ════════════════════════════════════════════════════════════════
@@ -1092,7 +1357,32 @@ function showBtn(id){const el=$(id);if(el)el.classList.add('show');}
 function showPhase(id){
   document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
   const ph=$(id);if(ph)ph.classList.add('active');
+  /* phase ripple wave */
+  const rpl=document.createElement('div');rpl.className='phase-ripple';
+  document.body.appendChild(rpl);setTimeout(()=>rpl.remove(),1200);
 }
+
+/* ── click ripple anywhere ── */
+document.addEventListener('click',e=>{
+  const d=document.createElement('div');
+  const sz=60+Math.random()*30;
+  d.className='click-ripple';
+  d.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-sz/2}px;top:${e.clientY-sz/2}px;`;
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),750);
+});
+
+/* ── scroll cue visibility on phase 10 ── */
+function showScrollCue(){
+  const c=$('scrollCue');if(c)c.style.opacity='1';
+}
+function hideScrollCue(){
+  const c=$('scrollCue');if(c)c.style.opacity='0';
+}
+$('phase10')&&$('phase10').addEventListener('scroll',()=>{
+  const p=$('phase10');
+  if(p.scrollTop>10)hideScrollCue();else showScrollCue();
+});
 /* fade a group of lines out smoothly, then collapse their space */
 async function fadeOutLines(...ids){
   ids.forEach(id=>{const e=$(id);if(e)e.classList.remove('on');});
@@ -1149,8 +1439,13 @@ async function rollCounterToReal(){
   /* live seconds tick */
   function tick(){
     const d=new Date();
-    $('counterTime').textContent=
+    const el=$('counterTime');
+    if(!el)return;
+    el.textContent=
       `${String(d.getHours()).padStart(2,'0')} : ${String(d.getMinutes()).padStart(2,'0')} : ${String(d.getSeconds()).padStart(2,'0')}`;
+    el.classList.remove('tick');
+    void el.offsetWidth; /* reflow to restart animation */
+    el.classList.add('tick');
   }
   tick();liveTickInterval=setInterval(tick,1000);
 }
@@ -1370,6 +1665,13 @@ function _sgUpdateRing(){
     arc.style.filter = 'drop-shadow(0 0 10px rgba(192,156,240,0.7))';
   }
   cnt.textContent = sgCaught;
+  /* full ring spin when complete */
+  if(fill >= 1){
+    const arcEl = $('sgRingArc');
+    arcEl.style.animation = 'ringFullSpin 3s linear infinite';
+    arcEl.style.transformOrigin = '90px 90px';
+    arcEl.style.transformBox = 'fill-box';
+  }
 }
 
 function _sgBurst(cx, cy){
@@ -1749,12 +2051,55 @@ const MSD=[
   {xf:.70,yf:.08,d:1550},{xf:.84,yf:.15,d:1950},{xf:.22,yf:.28,d:2350},
   {xf:.65,yf:.26,d:3900,special:true},
 ];
+/* helper — build an animated SVG star */
+function _makeSvgStar(special){
+  const col  = special ? '#c09cf0' : '#f5c842';
+  const col2 = special ? '#e8d0ff' : '#fff8d0';
+  const glow = special ? 'rgba(192,156,240,0.55)' : 'rgba(245,200,66,0.55)';
+  const id   = 'sg'+Math.random().toString(36).slice(2,7);
+  return `<svg class="star-svg" viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="${id}g" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="${col2}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="${col}" stop-opacity="0.85"/>
+    </radialGradient>
+    <radialGradient id="${id}cr" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${glow}" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="${glow}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- corona halo -->
+  <ellipse class="star-corona" cx="22" cy="22" rx="16" ry="16" fill="url(#${id}cr)"/>
+  <!-- outer slow-spin 8-ray sparkle -->
+  <g class="star-inner-spin">
+    <line x1="22" y1="5"  x2="22" y2="11" stroke="${col}" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+    <line x1="22" y1="33" x2="22" y2="39" stroke="${col}" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+    <line x1="5"  y1="22" x2="11" y2="22" stroke="${col}" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+    <line x1="33" y1="22" x2="39" y2="22" stroke="${col}" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+    <line x1="9"  y1="9"  x2="13.2" y2="13.2" stroke="${col}" stroke-width="1" stroke-linecap="round" opacity="0.38"/>
+    <line x1="30.8" y1="30.8" x2="35" y2="35" stroke="${col}" stroke-width="1" stroke-linecap="round" opacity="0.38"/>
+    <line x1="35" y1="9"  x2="30.8" y2="13.2" stroke="${col}" stroke-width="1" stroke-linecap="round" opacity="0.38"/>
+    <line x1="13.2" y1="30.8" x2="9" y2="35" stroke="${col}" stroke-width="1" stroke-linecap="round" opacity="0.38"/>
+  </g>
+  <!-- 5-point star body -->
+  <polygon points="22,8 24.9,17.1 34.5,17.1 26.8,22.7 29.7,31.8 22,26.2 14.3,31.8 17.2,22.7 9.5,17.1 19.1,17.1"
+    fill="url(#${id}g)"
+    stroke="${col}" stroke-width="0.7" stroke-linejoin="round"/>
+  <!-- inner highlight on star -->
+  <polygon points="22,11.5 23.8,17.1 29.8,17.1 25.0,20.5 26.8,26.1 22,22.7 17.2,26.1 19.0,20.5 14.2,17.1 20.2,17.1"
+    fill="${col2}" opacity="0.28"/>
+  <!-- centre bright dot -->
+  <circle cx="22" cy="20.5" r="2.2" fill="${col2}" opacity="0.82"/>
+</svg>`;
+}
+
 function showMemStars(){
   catSay('Take your time, queen !!','curious',4000);
   MSD.forEach((sd,idx)=>{
     const div=document.createElement('div');
     div.className='mem-star'+(sd.special?' special-star':'');
-    div.id='mstar-'+(idx+1);div.textContent=sd.special?'💛':'⭐';
+    div.id='mstar-'+(idx+1);
+    div.innerHTML=_makeSvgStar(sd.special);
     div.style.left=(sd.xf*W()-22)+'px';div.style.top=(sd.yf*H()-22)+'px';
     if(sd.special)div.classList.add('locked');
     else div.onclick=()=>openMemStar(idx+1,div);
@@ -1823,21 +2168,19 @@ For being exactly who you are.
 
 In this huge, messy universe,
 in this exact moment in time—
-I’m really glad
+I'm really glad
 I get to exist alongside you, i love you 😭🥺..`;
 
 let starModal=null;
 function openMemStar(idx,el){
   if(el.classList.contains('locked'))return;
-  el.style.filter='drop-shadow(0 0 5px rgba(245,200,66,0.3))';
-  el.style.opacity='0.55';el.style.pointerEvents='none';
+  el.style.opacity='0.45';el.style.pointerEvents='none';
   showStarModal(STAR_MSGS[idx-1],false,async()=>{
     memStarsUnlocked++;
     if(memStarsUnlocked>=6){
       const s7=$('mstar-7');
       if(s7&&s7.classList.contains('locked')){
         s7.classList.remove('locked');s7.style.opacity='1';
-        s7.style.filter='drop-shadow(0 0 14px rgba(192,156,240,0.9))';
         let clicks=0,clickTimer=null;
         s7.addEventListener('click',()=>{
           clicks++;
@@ -2001,11 +2344,12 @@ async function toPhase8(){
 function _ensurePhotos(){
   if($('photoNeil'))return;
   const sz=Math.round(Math.min(W(),H())*0.11);
-  [['photoNeil','src/images/neil.jpg','right:3%;bottom:20%;'],
-   ['photoCosmii','src/images/cosmica.jpg','left:3%;bottom:20%;']].forEach(([id,src,pos])=>{
+  [['photoNeil','src/images/neil.jpg','right:3%;bottom:20%;',0],
+   ['photoCosmii','src/images/cosmica.jpg','left:3%;bottom:20%;',180]].forEach(([id,src,pos,delay])=>{
     const d=document.createElement('div');d.id=id;d.className='photo-frame';
     d.style.cssText=`width:${sz}px;height:${sz}px;${pos}`;
-    d.innerHTML=`<img src="${src}" alt="${id}"/>`;document.body.appendChild(d);});
+    d.innerHTML=`<img src="${src}" alt="${id}"/>`;document.body.appendChild(d);
+    setTimeout(()=>d.classList.add('show-anim'),delay);});
 }
 function _spawnThreeSlices(){
   const cy=H()*0.33;
@@ -2021,6 +2365,8 @@ function _spawnThreeSlices(){
     setTimeout(()=>wrap.classList.add('show'),380+i*300);
   });
 }
+
+/* ── FIXED: photo glows then fades smoothly, slice flies to that corner ── */
 async function openSlice1(el){
   if(el.dataset.opened)return;el.dataset.opened='1';el.style.pointerEvents='none';
   el.style.transform='translateY(-20px) scale(1.16)';
@@ -2028,14 +2374,27 @@ async function openSlice1(el){
   el.querySelector('.slice-label').textContent="this one's for you ✦";
   el.querySelector('.slice-label').style.color='rgba(245,200,66,0.95)';
   catSay("This one's for the special.",'dreamy',3800);
-  const pC=$('photoCosmii');if(pC)pC.classList.add('glow');
+  const pC=$('photoCosmii');
+  /* photo glows then fades — opacity transition is in CSS so this always works */
+  if(pC){
+    pC.classList.add('glow');
+    await wait(250);
+    pC.style.opacity='0';
+  }
   playAudio('src/audio/cosmieating.mp3',0.85);
-  await wait(4000);
-  el.style.transition='opacity 1.2s ease,transform 1.5s ease';
-  el.style.opacity='0';el.style.transform='translateY(-38px) scale(0.8)';
-  if(pC)setTimeout(()=>{pC.style.opacity='0';pC.classList.remove('glow');},800);
+  await wait(320);
+  /* slice flies toward Cosmii's corner (left side, bottom), shrinks and tilts */
+  const destX = Math.round(W()*0.03);
+  const destY = Math.round(H()*0.80);
+  el.style.transition='opacity 1.4s ease, transform 1.5s cubic-bezier(0.4,0,0.2,1), left 1.5s cubic-bezier(0.4,0,0.2,1), top 1.5s cubic-bezier(0.4,0,0.2,1)';
+  el.style.left=destX+'px';
+  el.style.top=destY+'px';
+  el.style.transform='scale(0.08) rotate(-18deg)';
+  el.style.opacity='0';
+  await wait(1600);
   slicesOpened++;checkSlicesDone();
 }
+
 async function openSlice2(el){
   if(el.dataset.opened)return;el.dataset.opened='1';el.style.pointerEvents='none';
   el.style.transform='translateY(-20px) scale(1.16)';
@@ -2043,16 +2402,31 @@ async function openSlice2(el){
   el.querySelector('.slice-label').textContent='yo ta merai ho 😺';
   el.querySelector('.slice-label').style.color='rgba(192,156,240,0.95)';
   catSay("Neil is gonna have this one 😶",'smug',3000);
-  const pN=$('photoNeil');if(pN)pN.classList.add('glow');
+  const pN=$('photoNeil');
+  /* photo glows then fades — opacity transition is in CSS so this always works */
+  if(pN){
+    pN.classList.add('glow');
+    await wait(250);
+    pN.style.opacity='0';
+  }
   playAudio('src/audio/neileating.mp3',0.85);
-  await wait(2800);
+  await wait(320);
+  /* cat teleport bite animation */
   catWrap.style.transition='left 0.36s ease-in';catSetPos(W()+80);
   await wait(420);catWrap.style.transition='left 0.7s cubic-bezier(0.34,1.08,0.64,1)';catSetPos(W()-140);
-  await wait(750);
-  el.style.transition='opacity 1.2s ease';el.style.opacity='0';
-  if(pN)setTimeout(()=>{pN.style.opacity='0';pN.classList.remove('glow');},600);
+  await wait(200);
+  /* slice flies toward Neil's corner (right side, bottom), shrinks and tilts other way */
+  const destX = Math.round(W()*0.92);
+  const destY = Math.round(H()*0.80);
+  el.style.transition='opacity 1.4s ease, transform 1.5s cubic-bezier(0.4,0,0.2,1), left 1.5s cubic-bezier(0.4,0,0.2,1), top 1.5s cubic-bezier(0.4,0,0.2,1)';
+  el.style.left=destX+'px';
+  el.style.top=destY+'px';
+  el.style.transform='scale(0.08) rotate(18deg)';
+  el.style.opacity='0';
+  await wait(1600);
   slicesOpened++;checkSlicesDone();
 }
+
 async function openSlice3(el){
   if(el.dataset.opened)return;el.dataset.opened='1';el.style.pointerEvents='none';
   el.querySelector('.slice-label').textContent='For the cosmos';
@@ -2065,7 +2439,12 @@ async function openSlice3(el){
 }
 async function checkSlicesDone(){
   if(slicesOpened<3)return;
-  await wait(700);['sl1','sl2','sl3'].forEach(id=>{const e=$(id);if(e)e.remove();});
+  await wait(700);
+  ['sl1','sl2','sl3'].forEach(id=>{const e=$(id);if(e)e.remove();});
+  /* completely remove all memory stars */
+  document.querySelectorAll('.mem-star').forEach(ms=>ms.remove());
+  /* completely remove both photo frames */
+  ['photoNeil','photoCosmii'].forEach(id=>{const e=$(id);if(e)e.remove();});
   await toPhase9();
 }
 
@@ -2092,6 +2471,7 @@ const LETTER_PARAS=[
 ];
 async function toPhase10(){
   showPhase('phase10');setCatEmo('closed');catHideSpeech();await wait(800);
+  showScrollCue();
   for(let i=0;i<LETTER_PARAS.length;i++){
     const el=$('lp'+(i+1));if(!el)continue;
     el.textContent=LETTER_PARAS[i];await wait(180);el.classList.add('on');
